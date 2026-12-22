@@ -2,10 +2,12 @@ package com.accountx.qa.stepdefinitions;
 
 import com.accountx.qa.questions.ElCampoDeRespuesta;
 import com.accountx.qa.questions.ElCodigoDeRespuesta;
+import com.accountx.qa.questions.ElCuerpoDeRespuesta;
 import io.cucumber.java.es.Dado;
 import io.cucumber.java.es.Entonces;
 import io.cucumber.java.es.Y;
 
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorCalled;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
@@ -33,6 +35,14 @@ public class ComunSteps {
     public void elServicioRespondeConCodigo(Integer codigoEsperado) {
         theActorInTheSpotlight().should(seeThat("El codigo de respuesta",
                 ElCodigoDeRespuesta.delUltimoResponse(), equalTo(codigoEsperado)));
+    }
+
+    /** El contrato es un JSON Schema de resources/schemas, con el nombre de la ruta del servicio. */
+    @Y("la respuesta cumple el contrato {string}")
+    public void laRespuestaCumpleElContrato(String contrato) {
+        theActorInTheSpotlight().should(seeThat("El cuerpo de la respuesta",
+                ElCuerpoDeRespuesta.delUltimoResponse(),
+                matchesJsonSchemaInClasspath("schemas/" + contrato + ".json")));
     }
 
     @Y("el campo {string} de la respuesta es {string}")

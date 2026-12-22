@@ -9,6 +9,7 @@ Característica: Validar pre-scoring (T5)
     Dado el cliente "<cliente>"
     Cuando se ejecuta el prescoring
     Entonces el servicio responde con codigo 200
+    Y la respuesta cumple el contrato "t5.prescoring"
     Y el resultado del prescoring es "<resultado>"
 
     @smoke
@@ -27,3 +28,4 @@ Característica: Validar pre-scoring (T5)
     Dado el cliente "1001"
     Cuando se ejecuta el prescoring sin clienteId
     Entonces el servicio responde con codigo 400
+    Y la respuesta cumple el contrato "error"

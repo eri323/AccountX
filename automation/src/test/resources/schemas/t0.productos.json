@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "T0 - Productos disponibles para el cliente",
+  "type": "object",
+  "required": ["clienteId", "productos"],
+  "properties": {
+    "clienteId": { "type": "string", "minLength": 1 },
+    "productos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tipoTarjeta", "nombre", "cupoMaximo"],
+        "properties": {
+          "tipoTarjeta": { "type": "string", "pattern": "^T[0-9]{3}$" },
+          "nombre": { "type": "string", "minLength": 1 },
+          "cupoMaximo": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}

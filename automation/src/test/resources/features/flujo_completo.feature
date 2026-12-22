@@ -11,6 +11,7 @@ Característica: Flujo completo de solicitud de tarjeta y creación de oportunid
     Dado el cliente "1001"
     Cuando completa el flujo de solicitud de la tarjeta "T001" con ingreso 2500000
     Entonces el servicio responde con codigo 201
+    Y la respuesta cumple el contrato "t6.crearOportunidad"
     Y el campo "idCaso" de la respuesta no esta vacio
     Y el campo "estado" de la respuesta es "OPORTUNIDAD_CREADA"
 
@@ -19,6 +20,7 @@ Característica: Flujo completo de solicitud de tarjeta y creación de oportunid
     Dado el cliente "<cliente>"
     Cuando completa el flujo de solicitud de la tarjeta "T001" con ingreso 2500000
     Entonces el servicio responde con codigo 409
+    Y la respuesta cumple el contrato "error"
     Y el campo "resultadoPrescoring" de la respuesta es "<resultado>"
     Y la respuesta no trae el campo "idCaso"
 
@@ -34,6 +36,7 @@ Característica: Flujo completo de solicitud de tarjeta y creación de oportunid
     Y tiene una solicitud principal registrada
     Cuando solicita crear la oportunidad declarando el resultado "APROBADO_PRELIMINAR"
     Entonces el servicio responde con codigo 409
+    Y la respuesta cumple el contrato "error"
     Y el campo "resultadoPrescoring" de la respuesta es "RECHAZADO"
     Y la respuesta no trae el campo "idCaso"
 
@@ -43,6 +46,7 @@ Característica: Flujo completo de solicitud de tarjeta y creación de oportunid
     Y tiene una solicitud principal registrada sin pasar por el prescoring
     Cuando solicita crear la oportunidad
     Entonces el servicio responde con codigo 409
+    Y la respuesta cumple el contrato "error"
     Y la respuesta no trae el campo "idCaso"
 
   @negativo
@@ -50,3 +54,4 @@ Característica: Flujo completo de solicitud de tarjeta y creación de oportunid
     Dado el cliente "1001"
     Cuando solicita crear la oportunidad para la solicitud "SOL-NOEXISTE"
     Entonces el servicio responde con codigo 404
+    Y la respuesta cumple el contrato "error"

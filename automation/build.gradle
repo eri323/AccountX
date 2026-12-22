@@ -35,6 +35,9 @@ dependencies {
     testImplementation "net.serenity-bdd:serenity-screenplay-rest:${serenityVersion}"
     // --- RestAssured integrado con los reportes de Serenity ---
     testImplementation "net.serenity-bdd:serenity-rest-assured:${serenityVersion}"
+    // --- Contratos: valida respuestas contra un JSON Schema. Misma version de
+    // RestAssured que trae Serenity 4.2.14; si subes Serenity, revisa esta tambien ---
+    testImplementation "io.rest-assured:json-schema-validator:5.5.0"
     // --- DSL de aserciones legibles (actor.should(seeThat(...))) ---
     testImplementation "net.serenity-bdd:serenity-ensure:${serenityVersion}"
 

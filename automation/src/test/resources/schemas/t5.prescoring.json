@@ -1,0 +1,10 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "T5 - Resultado del pre-scoring",
+  "type": "object",
+  "required": ["clienteId", "resultado"],
+  "properties": {
+    "clienteId": { "type": "string", "minLength": 1 },
+    "resultado": { "enum": ["APROBADO_PRELIMINAR", "RECHAZADO", "REQUIERE_ANALISIS_MANUAL"] }
+  }
+}

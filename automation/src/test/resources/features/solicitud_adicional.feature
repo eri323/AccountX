@@ -12,6 +12,7 @@ Característica: Grabar solicitud de tarjeta adicional (T4)
     Dado tiene una solicitud principal registrada
     Cuando registra un adicional con cedula "1087654321"
     Entonces el servicio responde con codigo 201
+    Y la respuesta cumple el contrato "t4.solicitudAdicional"
     Y el campo "status" de la respuesta es "OK"
 
   @negativo
@@ -19,13 +20,16 @@ Característica: Grabar solicitud de tarjeta adicional (T4)
     Dado tiene una solicitud principal registrada
     Cuando registra un adicional sin cedula
     Entonces el servicio responde con codigo 400
+    Y la respuesta cumple el contrato "error"
 
   @negativo
   Escenario: Adicional sin solicitud principal devuelve error
     Cuando registra un adicional con cedula "1087654321" sin solicitud principal
     Entonces el servicio responde con codigo 400
+    Y la respuesta cumple el contrato "error"
 
   @negativo
   Escenario: Adicional sobre una solicitud que no existe devuelve 404
     Cuando registra un adicional con cedula "1087654321" para la solicitud "SOL-NOEXISTE"
     Entonces el servicio responde con codigo 404
+    Y la respuesta cumple el contrato "error"

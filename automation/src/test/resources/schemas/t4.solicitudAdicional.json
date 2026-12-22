@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "T4 - Solicitud adicional registrada",
+  "type": "object",
+  "required": ["solicitudId", "cedulaAdicional", "status"],
+  "properties": {
+    "solicitudId": { "type": "string", "pattern": "^SOL-[A-Z0-9]+$" },
+    "cedulaAdicional": { "type": "string", "pattern": "^[0-9]{6,10}$" },
+    "status": { "enum": ["OK"] }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "T1 - Informacion del cliente principal",
+  "type": "object",
+  "required": ["clienteId", "nombre", "cedula", "celular", "ingresoReportado"],
+  "properties": {
+    "clienteId": { "type": "string", "minLength": 1 },
+    "nombre": { "type": "string", "minLength": 1 },
+    "cedula": { "type": "string", "pattern": "^[0-9]{6,10}$" },
+    "celular": { "type": "string", "pattern": "^3[0-9]{9}$" },
+    "ingresoReportado": { "type": "number", "minimum": 0 }
+  }
+}

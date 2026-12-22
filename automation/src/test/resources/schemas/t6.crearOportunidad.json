@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "T6 - Oportunidad creada en el CRM",
+  "type": "object",
+  "required": ["idCaso", "solicitudId", "estado"],
+  "properties": {
+    "idCaso": { "type": "string", "pattern": "^OP-[0-9]{5}$" },
+    "solicitudId": { "type": "string", "pattern": "^SOL-[A-Z0-9]+$" },
+    "estado": { "enum": ["OPORTUNIDAD_CREADA"] }
+  }
+}

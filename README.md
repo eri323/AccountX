@@ -15,6 +15,7 @@ El objetivo es demostrar, con código ejecutable, cómo se diseña y automatiza 
 | API Mock | Node.js + Express |
 | Automatización | Java 17 + Serenity BDD + Screenplay + Cucumber (Gherkin) |
 | Cliente HTTP | RestAssured (vía serenity-screenplay-rest) |
+| Contratos | JSON Schema (módulo `json-schema-validator` de RestAssured) |
 | Build | Gradle (wrapper incluido) |
 | Reportes | Serenity HTML report |
 | CI | GitHub Actions (`.github/workflows/ci.yml`) |
@@ -59,6 +60,7 @@ Model (POJOs)           →  Contratos tipados de request/response
         │   └── model/              # POJOs de request
         └── resources/
             ├── features/           # Escenarios .feature (Gherkin)
+            ├── schemas/            # Contrato de cada respuesta (JSON Schema)
             └── serenity.conf       # Configuración por ambiente
 ```
 
@@ -118,7 +120,7 @@ Un escenario en rojo deja el job en rojo. Desde la pestaña **Actions** se puede
 
 ## Cobertura de pruebas
 
-28 escenarios en los 7 servicios.
+28 escenarios en los 7 servicios. Todos validan también el contrato de la respuesta.
 
 | Servicio | Escenarios |
 |---|---|
@@ -131,6 +133,23 @@ Un escenario en rojo deja el job en rojo. Desde la pestaña **Actions** se puede
 | **T6** — Crear oportunidad | Aprobado (201) · rechazado y análisis manual (409) · **resultado falsificado en el body (409)** · cliente sin pre-scoring (409) · solicitud inexistente (404) |
 
 Técnicas de diseño aplicadas: **partición de equivalencia**, **valores límite** y **casos positivos/negativos**, priorizando por **riesgo de negocio**.
+
+### Contrato de cada respuesta
+
+Además del código y los valores, cada escenario compara la respuesta completa con su contrato: un
+JSON Schema en `automation/src/test/resources/schemas/` con los campos obligatorios, sus tipos y sus
+formatos. Hay uno por servicio y uno para los errores (400, 404 y 409).
+
+```gherkin
+Y la respuesta cumple el contrato "t1.infoCliente"
+```
+
+Un campo nuevo no rompe el contrato. Uno que falta o que cambia de nombre, de tipo o de formato, sí, y
+el mensaje dice cuál: `object has missing required properties (["celular"])`.
+
+Los contratos se probaron contra un mock alterado a propósito, con un campo cambiado en cada servicio y
+en sus errores. Sin los contratos, los 28 escenarios seguían en verde. Con ellos fallan los 25 que
+reciben un campo alterado.
 
 ### La regla que más importa: T6
 

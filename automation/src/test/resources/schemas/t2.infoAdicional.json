@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "T2 - Informacion del cliente adicional",
+  "type": "object",
+  "required": ["cedula", "nombre", "parentesco", "elegible"],
+  "properties": {
+    "cedula": { "type": "string", "pattern": "^[0-9]{6,10}$" },
+    "nombre": { "type": "string", "minLength": 1 },
+    "parentesco": { "type": "string", "minLength": 1 },
+    "elegible": { "type": "boolean" }
+  }
+}
